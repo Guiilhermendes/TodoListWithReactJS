@@ -1,11 +1,17 @@
-import Text from "./components/text";
-import TrashIcon from "./assets/icons/trash.svg?react"
+import { BrowserRouter, Route, Routes } from "react-router";
+import PageComponents from "./pages/page-components";
+import LayoutMain from "./pages/layout-main";
+import PageHome from "./pages/page-home";
 
 export default function App() {
   return (
-    <div>
-      <Text className="text-pink-base">Olá mundo</Text>
-      <TrashIcon className="fill-pink-base" />
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<LayoutMain />}>
+          <Route index element={<PageHome />} />
+          <Route path="/components" element={<PageComponents />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
