@@ -2,6 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import React from "react";
 import Icon from "./icon";
 import Text from "./text";
+import SpinnerIcon from "../assets/icons/spinner.svg?react"
 
 export const buttonVariants = cva("flex items-center justify-center cursor-pointer transition rounded-lg group gap-2", {
     variants: {
@@ -13,12 +14,16 @@ export const buttonVariants = cva("flex items-center justify-center cursor-point
         },
         disabled: {
             true: "opacity-50 pointer-events-none"
+        },
+        handling: {
+            true: "pointer-events-none"
         }
     },
     defaultVariants: {
         variant: "primary",
         size: "md",
-        disabled: false
+        disabled: false,
+        handling: false
     }
 });
 
@@ -49,7 +54,8 @@ export const buttonTextVariants = cva("", {
 })
 
 interface ButtonProps extends Omit<React.ComponentProps<"button">, "size" | "disabled">, VariantProps<typeof buttonVariants> {
-    icon?: React.ComponentProps<typeof Icon>["svg"]
+    icon?: React.ComponentProps<typeof Icon>["svg"];
+    handling?: boolean;
 }
 
 export default function Button({
@@ -59,14 +65,27 @@ export default function Button({
     className,
     children,
     icon: IconComponent,
+    handling,
     ...props
 }: ButtonProps) {
     return (
         <button 
-            className={buttonVariants({variant, size, disabled, className})}
+            className={buttonVariants({
+                variant,
+                size,
+                disabled,
+                className,
+                handling
+            })}
             {...props}
         >
-            {IconComponent && <Icon svg={IconComponent} className={buttonIconVariants({variant, size})} />}
+            {IconComponent && 
+                <Icon 
+                    svg={handling ? SpinnerIcon : IconComponent}
+                    animate={handling}
+                    className={buttonIconVariants({variant, size})}
+                />
+            }
             <Text variant="body-md-bold" className={buttonTextVariants({variant})}>
                 {children}
             </Text>
